@@ -48,3 +48,27 @@ CREATE TABLE IF NOT EXISTS automation_runs (
 
 CREATE INDEX IF NOT EXISTS idx_automation_runs_started
   ON automation_runs (started_at DESC);
+
+
+-- Direct downloadable files are allowed only after an explicit redistribution-rights review.
+CREATE TABLE IF NOT EXISTS download_assets (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  game_id INTEGER NOT NULL,
+  platform TEXT NOT NULL,
+  version TEXT NOT NULL DEFAULT 'latest',
+  download_url TEXT NOT NULL,
+  file_name TEXT NOT NULL,
+  license_name TEXT NOT NULL,
+  redistribution_allowed INTEGER NOT NULL DEFAULT 0 CHECK (redistribution_allowed IN (0, 1)),
+  permission_reference TEXT NOT NULL DEFAULT '',
+  sha256 TEXT NOT NULL,
+  file_size_bytes INTEGER NOT NULL CHECK (file_size_bytes > 0),
+  is_approved INTEGER NOT NULL DEFAULT 0 CHECK (is_approved IN (0, 1)),
+  is_active INTEGER NOT NULL DEFAULT 0 CHECK (is_active IN (0, 1)),
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (game_id) REFERENCES games(id) ON DELETE CASCADE,
+  UNIQUE (game_id, platform, version)
+);
+CREATE INDEX IF NOT EXISTS idx_download_assets_public
+  ON download_assets (game_id, platform, is_approved, is_active, redistribution_allowed);
