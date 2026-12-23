@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://arshiyazangene44-netizena.github.io/.gameveres/sitemap.xml
