@@ -56,7 +56,7 @@ CREATE TABLE IF NOT EXISTS download_assets (
   game_id INTEGER NOT NULL,
   platform TEXT NOT NULL,
   version TEXT NOT NULL DEFAULT 'latest',
-  download_url TEXT NOT NULL,
+  object_key TEXT NOT NULL,
   file_name TEXT NOT NULL,
   license_name TEXT NOT NULL,
   redistribution_allowed INTEGER NOT NULL DEFAULT 0 CHECK (redistribution_allowed IN (0, 1)),
