@@ -40,45 +40,75 @@ header{position:sticky;top:0;z-index:5;background:#090d18df;backdrop-filter:blur
 <script>
 const items=[
 ["Minecraft","ساخت‌وساز و ماجراجویی","Android, iOS, PC, PlayStation, Xbox, Nintendo","https://www.minecraft.net/","https://cdn.cloudflare.steamstatic.com/steam/apps/1672970/header.jpg"],
-["Roblox","بازی‌ها و تجربه‌های ساخته‌شده توسط کاربران","Android, iOS, PC, Xbox","https://www.roblox.com/","https://cdn.cloudflare.steamstatic.com/steam/apps/431960/header.jpg"],
-["Genshin Impact","نقش‌آفرینی جهان‌باز","Android, iOS, PC, PlayStation","https://genshin.hoyoverse.com/","https://cdn.cloudflare.steamstatic.com/steam/apps/1462040/header.jpg"],
-["Among Us","بازی گروهی و معمایی","Android, iOS, PC, PlayStation, Xbox, Nintendo","https://www.innersloth.com/games/among-us/","https://cdn.cloudflare.steamstatic.com/steam/apps/945360/header.jpg"],
-["Stardew Valley","شبیه‌ساز زندگی و مزرعه‌داری","Android, iOS, PC, PlayStation, Xbox, Nintendo","https://www.stardewvalley.net/","https://cdn.cloudflare.steamstatic.com/steam/apps/413150/header.jpg"],
-["Terraria","ماجراجویی دوبعدی و ساخت‌وساز","Android, iOS, PC, PlayStation, Xbox, Nintendo","https://terraria.org/","https://cdn.cloudflare.steamstatic.com/steam/apps/105600/header.jpg"],
-["Portal 2","معمایی و ماجراجویی","PC, PlayStation, Xbox","https://store.steampowered.com/app/620/Portal_2/","https://cdn.cloudflare.steamstatic.com/steam/apps/620/header.jpg"],
-["Team Fortress 2","تیراندازی تیمی","PC","https://store.steampowered.com/app/440/Team_Fortress_2/","https://cdn.cloudflare.steamstatic.com/steam/apps/440/header.jpg"],
-["Dota 2","استراتژی رقابتی","PC","https://www.dota2.com/","https://cdn.cloudflare.steamstatic.com/steam/apps/570/header.jpg"],
-["Counter-Strike 2","تیراندازی رقابتی","PC","https://www.counter-strike.net/","https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg"],
-["PUBG: BATTLEGROUNDS","بتل رویال","PC, PlayStation, Xbox","https://pubg.com/","https://cdn.cloudflare.steamstatic.com/steam/apps/578080/header.jpg"],
-["Cyberpunk 2077","نقش‌آفرینی علمی‌تخیلی","PC, PlayStation, Xbox","https://www.cyberpunk.net/","https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg"],
-["Grand Theft Auto V","جهان‌باز و ماجراجویی","PC, PlayStation, Xbox","https://www.rockstargames.com/gta-v","https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg"],
-["Rust","بقا و چندنفره","PC, PlayStation, Xbox","https://rust.facepunch.com/","https://cdn.cloudflare.steamstatic.com/steam/apps/252490/header.jpg"],
-["Hades","اکشن و روگ‌لایک","PC, PlayStation, Xbox, Nintendo","https://www.supergiantgames.com/games/hades/","https://cdn.cloudflare.steamstatic.com/steam/apps/1145360/header.jpg"],
-["Spotify","موسیقی و پادکست","Android, iOS, PC","https://www.spotify.com/","https://cdn.cloudflare.steamstatic.com/steam/apps/1817070/header.jpg"],
-["Discord","گفت‌وگو و کامیونیتی","Android, iOS, PC","https://discord.com/","https://cdn.cloudflare.steamstatic.com/steam/apps/221100/header.jpg"],
-["VLC","پخش‌کننده چندرسانه‌ای","Android, iOS, PC","https://www.videolan.org/vlc/","https://www.videolan.org/images/VLC-Icon.png"],
-["Telegram","پیام‌رسان","Android, iOS, PC","https://telegram.org/","https://telegram.org/img/t_logo.png"],
-["YouTube","ویدئو و سرگرمی","Android, iOS, PC","https://www.youtube.com/","https://www.youtube.com/s/desktop/12c7b6a4/img/favicon_144x144.png"],
-["WhatsApp","پیام‌رسانی و تماس","Android, iOS, PC","https://www.whatsapp.com/","https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"],
-["Signal","پیام‌رسانی خصوصی","Android, iOS, PC","https://signal.org/","https://signal.org/assets/images/og/Signal-Logo.png"],
-["Firefox","مرورگر وب","Android, iOS, PC","https://www.mozilla.org/firefox/","https://www.mozilla.org/media/protocol/img/logos/firefox/browser/logo-lg.7ff7e8f4d7c0.png"],
-["Canva","طراحی و ساخت محتوای تصویری","Android, iOS, PC","https://www.canva.com/","https://www.canva.com/"],
-["Blender","ساخت مدل و انیمیشن سه‌بعدی","PC","https://www.blender.org/","https://www.blender.org/"],
-["LibreOffice","مجموعه برنامه‌های اداری","PC","https://www.libreoffice.org/","https://www.libreoffice.org/"],
-["Brawlhalla","بازی پلتفرمر رقابتی","Android, iOS, PC, PlayStation, Xbox, Nintendo","https://www.brawlhalla.com/","https://cdn.cloudflare.steamstatic.com/steam/apps/291550/header.jpg"],
-["Hollow Knight","ماجراجویی و اکتشاف","PC, PlayStation, Xbox, Nintendo","https://www.hollowknight.com/","https://cdn.cloudflare.steamstatic.com/steam/apps/367520/header.jpg"],
-["Celeste","پلتفرمر و ماجراجویی","PC, PlayStation, Xbox, Nintendo","https://www.celestegame.com/","https://cdn.cloudflare.steamstatic.com/steam/apps/504230/header.jpg"],
-["The Sims 4","شبیه‌ساز زندگی","PC, PlayStation, Xbox","https://www.ea.com/games/the-sims/the-sims-4","https://cdn.cloudflare.steamstatic.com/steam/apps/1222670/header.jpg"],
-["Fall Guys","رقابت گروهی و مانع‌ها","PC, PlayStation, Xbox, Nintendo","https://www.fallguys.com/","https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg"]
+["Roblox","بازی‌ها و تجربه‌های ساخته‌شده توسط کاربران","Android, iOS, PC, Xbox","https://www.roblox.com/",""],
+["Genshin Impact","نقش‌آفرینی جهان‌باز","Android, iOS, PC, PlayStation","https://genshin.hoyoverse.com/",""],
+["Among Us","بازی گروهی و معمایی","Android, iOS, PC, PlayStation, Xbox, Nintendo","https://www.innersloth.com/games/among-us/",""],
+["Stardew Valley","شبیه‌ساز زندگی و مزرعه‌داری","Android, iOS, PC, PlayStation, Xbox, Nintendo","https://www.stardewvalley.net/",""],
+["Terraria","ماجراجویی دوبعدی و ساخت‌وساز","Android, iOS, PC, PlayStation, Xbox, Nintendo","https://terraria.org/",""],
+["Portal 2","معمایی و ماجراجویی","PC, PlayStation, Xbox","https://store.steampowered.com/app/620/Portal_2/",""],
+["Team Fortress 2","تیراندازی تیمی","PC","https://store.steampowered.com/app/440/Team_Fortress_2/",""],
+["Dota 2","استراتژی رقابتی","PC","https://www.dota2.com/",""],
+["Counter-Strike 2","تیراندازی رقابتی","PC","https://www.counter-strike.net/",""],
+["PUBG: BATTLEGROUNDS","بتل رویال","PC, PlayStation, Xbox","https://pubg.com/",""],
+["Cyberpunk 2077","نقش‌آفرینی علمی‌تخیلی","PC, PlayStation, Xbox","https://www.cyberpunk.net/",""],
+["Grand Theft Auto V","جهان‌باز و ماجراجویی","PC, PlayStation, Xbox","https://www.rockstargames.com/gta-v",""],
+["Rust","بقا و چندنفره","PC, PlayStation, Xbox","https://rust.facepunch.com/",""],
+["Hades","اکشن و روگ‌لایک","PC, PlayStation, Xbox, Nintendo","https://www.supergiantgames.com/games/hades/",""],
+["Spotify","موسیقی و پادکست","Android, iOS, PC","https://www.spotify.com/",""],
+["Discord","گفت‌وگو و کامیونیتی","Android, iOS, PC","https://discord.com/",""],
+["VLC","پخش‌کننده چندرسانه‌ای","Android, iOS, PC","https://www.videolan.org/vlc/",""],
+["Telegram","پیام‌رسان","Android, iOS, PC","https://telegram.org/",""],
+["YouTube","ویدئو و سرگرمی","Android, iOS, PC","https://www.youtube.com/",""],
+["WhatsApp","پیام‌رسانی و تماس","Android, iOS, PC","https://www.whatsapp.com/",""],
+["Signal","پیام‌رسانی خصوصی","Android, iOS, PC","https://signal.org/",""],
+["Firefox","مرورگر وب","Android, iOS, PC","https://www.mozilla.org/firefox/",""],
+["Canva","طراحی و ساخت محتوای تصویری","Android, iOS, PC","https://www.canva.com/",""],
+["Blender","ساخت مدل و انیمیشن سه‌بعدی","PC","https://www.blender.org/",""],
+["LibreOffice","مجموعه برنامه‌های اداری","PC","https://www.libreoffice.org/",""],
+["Brawlhalla","بازی پلتفرمر رقابتی","Android, iOS, PC, PlayStation, Xbox, Nintendo","https://www.brawlhalla.com/",""],
+["Hollow Knight","ماجراجویی و اکتشاف","PC, PlayStation, Xbox, Nintendo","https://www.hollowknight.com/",""],
+["Celeste","پلتفرمر و ماجراجویی","PC, PlayStation, Xbox, Nintendo","https://www.celestegame.com/",""],
+["The Sims 4","شبیه‌ساز زندگی","PC, PlayStation, Xbox","https://www.ea.com/games/the-sims/the-sims-4",""],
+["Fall Guys","رقابت گروهی و مانع‌ها","PC, PlayStation, Xbox, Nintendo","https://www.fallguys.com/",""]
 ];
-let platform="همه";const cards=document.getElementById("cards"),query=document.getElementById("query");
-function norm(s){return (s||"").toString().toLocaleLowerCase("fa").replaceAll("ي","ی").replaceAll("ى","ی").replaceAll("ك","ک").replaceAll("‌"," ").replaceAll("-"," ").trim()}
-const aliases={"minecraft":"ماینکرفت ماین کرافت","roblox":"روبلاکس","genshin impact":"گنشین","among us":"امانگ آس","stardew valley":"استاردو ولی","terraria":"تراریا","counter strike 2":"کانتر استرایک cs2","grand theft auto v":"gta 5 جی تی ای","cyberpunk 2077":"سایبرپانک","spotify":"اسپاتیفای","discord":"دیسکورد","telegram":"تلگرام","youtube":"یوتیوب","whatsapp":"واتساپ","signal":"سیگنال","firefox":"فایرفاکس","canva":"کانوا","blender":"بلندر","libreoffice":"لیبر آفیس","hollow knight":"هالو نایت","celeste":"سلست","the sims 4":"سیمز","fall guys":"فال گایز","brawlhalla":"براولهالا"};
-function distance(a,b){if(Math.abs(a.length-b.length)>1)return 9;let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(c[j-1]+1,p[j]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
-function matches(x,t){if(!t)return true;let f=norm([x[0],x[1],x[2],aliases[norm(x[0])]||""].join(" "));if(f.includes(t))return true;let words=f.split(" ");return t.split(" ").every(q=>words.some(w=>w.startsWith(q)||(q.length>=5&&distance(q,w)<=1)))}
-function officialLink(x){if(x[0]==="Minecraft"&&/Android/i.test(navigator.userAgent))return "https://play.google.com/store/apps/details?id=com.mojang.minecraftpe";return x[3]}
-function render(){const term=norm(query.value);const shown=items.filter(x=>(platform==="همه"||x[2].split(", ").includes(platform))&&matches(x,term));cards.innerHTML=shown.map(x=>'<article class="game"><img class="art" loading="lazy" src="'+x[4]+'" alt="تصویر '+x[0]+'" onerror="this.remove()"><div class="game-body"><span class="tag">'+x[2]+'</span><h3>'+x[0]+'</h3><p>'+x[1]+'</p><div class="actions"><a class="primary" href="'+officialLink(x)+'" target="_blank" rel="noopener">دریافت از منبع رسمی ↗</a><button class="direct-unavailable" type="button" disabled title="فایل مجاز هنوز برای این عنوان ثبت نشده است">دانلود مستقیم: به‌زودی</button></div></div></article>').join("");document.getElementById("count").textContent=shown.length+" عنوان";document.getElementById("empty").style.display=shown.length?"none":"block"}
-document.querySelectorAll("[data-platform]").forEach(b=>b.addEventListener("click",()=>{platform=b.dataset.platform;document.querySelectorAll("[data-platform]").forEach(z=>z.classList.toggle("active",z===b));render()}));
-document.getElementById("search").addEventListener("click",render);query.addEventListener("input",render);query.addEventListener("keydown",e=>{if(e.key==="Enter")render()});render();
+const aliases={"minecraft":"ماینکرفت ماین کرافت","roblox":"روبلاکس","genshin impact":"گنشین ایمپکت","among us":"امانگ آس","stardew valley":"استاردو ولی","terraria":"تراریا","counter strike 2":"کانتر استرایک cs2","grand theft auto v":"gta 5 جی تی ای","cyberpunk 2077":"سایبرپانک","spotify":"اسپاتیفای","discord":"دیسکورد","telegram":"تلگرام","youtube":"یوتیوب","whatsapp":"واتساپ","signal":"سیگنال","firefox":"فایرفاکس","canva":"کانوا","blender":"بلندر","libreoffice":"لیبر آفیس","hollow knight":"هالو نایت","celeste":"سلست","the sims 4":"سیمز","fall guys":"فال گایز","brawlhalla":"براولهالا"};
+function norm(value){return String(value||"").toLowerCase().replace(/ي/g,"ی").replace(/ى/g,"ی").replace(/ك/g,"ک").replace(/\u200c/g," ").replace(/\s+/g," ").trim();}
+let platform="همه";
+const cards=document.getElementById("cards");
+const query=document.getElementById("query");
+function matches(item,term){
+ if(!term)return true;
+ const hay=norm(item[0]+" "+item[1]+" "+item[2]+" "+(aliases[item[0].toLowerCase()]||""));
+ return hay.indexOf(term)!==-1 || term.split(" ").every(part=>part.length>1&&hay.indexOf(part)!==-1);
+}
+function officialLink(item){
+ if(item[0]==="Minecraft"&&navigator.userAgent.indexOf("Android")!==-1)return "https://play.google.com/store/apps/details?id=com.mojang.minecraftpe";
+ if(item[0]==="Minecraft"&&(navigator.userAgent.indexOf("iPhone")!==-1||navigator.userAgent.indexOf("iPad")!==-1))return "https://apps.apple.com/app/minecraft/id479516143";
+ return item[3];
+}
+function render(){
+ const term=norm(query.value);
+ const shown=items.filter(item=>(platform==="همه"||item[2].split(", ").indexOf(platform)!==-1)&&matches(item,term));
+ cards.innerHTML="";
+ shown.forEach(item=>{
+  const article=document.createElement("article");article.className="game";
+  if(item[4]){const img=document.createElement("img");img.className="art";img.loading="lazy";img.src=item[4];img.alt="تصویر "+item[0];img.onerror=function(){this.remove();};article.appendChild(img);}
+  const body=document.createElement("div");body.className="game-body";
+  const tag=document.createElement("span");tag.className="tag";tag.textContent=item[2];
+  const title=document.createElement("h3");title.textContent=item[0];
+  const desc=document.createElement("p");desc.textContent=item[1];
+  const actions=document.createElement("div");actions.className="actions";
+  const link=document.createElement("a");link.className="primary";link.href=officialLink(item);link.target="_blank";link.rel="noopener";link.textContent="دریافت از منبع رسمی ↗";
+  const direct=document.createElement("button");direct.className="direct-unavailable";direct.type="button";direct.disabled=true;direct.textContent="دانلود مستقیم: به‌زودی";
+  actions.appendChild(link);actions.appendChild(direct);body.appendChild(tag);body.appendChild(title);body.appendChild(desc);body.appendChild(actions);article.appendChild(body);cards.appendChild(article);
+ });
+ document.getElementById("count").textContent=shown.length+" عنوان";
+ document.getElementById("empty").style.display=shown.length?"none":"block";
+}
+document.querySelectorAll("[data-platform]").forEach(button=>button.addEventListener("click",function(){platform=this.dataset.platform;document.querySelectorAll("[data-platform]").forEach(b=>b.classList.toggle("active",b===button));render();}));
+document.getElementById("search").addEventListener("click",render);
+query.addEventListener("input",render);
+query.addEventListener("keydown",function(event){if(event.key==="Enter")render();});
+render();
 </script>
 </body></html>
