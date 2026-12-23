@@ -10,6 +10,3 @@ binding = "DB"
 database_name = "gameverse-db"
 database_id = "ad12b11d-57f5-4d7c-8456-bbcae435d8a0"
 
-[[r2_buckets]]
-binding = "DOWNLOADS"
-bucket_name = "gameverse-downloads"
