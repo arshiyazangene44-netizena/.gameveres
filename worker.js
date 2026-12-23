@@ -73,31 +73,21 @@ export default {
     const downloadMatch = url.pathname.match(/^\/api\/download\/([a-z0-9-]+)\/([A-Za-z0-9_-]+)$/);
     if (downloadMatch) {
       if (!env.DB) return json({ error: "database_not_configured" }, 503, origin);
-      const [, slug, platform] = downloadMatch;
+      const [, slug] = downloadMatch;
       try {
-        const asset = await env.DB.prepare(
-          "SELECT a.object_key, a.file_name, a.sha256, a.file_size_bytes FROM download_assets a JOIN games g ON g.id = a.game_id WHERE g.slug = ? AND a.platform = ? AND a.is_approved = 1 AND a.is_active = 1 AND a.redistribution_allowed = 1 AND length(a.permission_reference) > 0 AND length(a.license_name) > 0 AND length(a.file_name) > 0 AND length(a.object_key) > 0 AND length(a.sha256) = 64 AND a.sha256 NOT GLOB '*[^0-9a-fA-F]*' AND a.file_size_bytes > 0 LIMIT 1"
-        ).bind(slug, platform).first();
-        if (!asset) return json({ error: "no_approved_direct_download", message: "No approved redistributable file is available for this title and platform." }, 404, origin);
-        if (!env.DOWNLOADS) return json({ error: "download_storage_not_configured" }, 503, origin);
-        const object = await env.DOWNLOADS.get(asset.object_key);
-        if (!object) return json({ error: "download_file_missing" }, 404, origin);
-        const storedHash = (object.customMetadata && object.customMetadata.sha256) || "";
-        if (object.size !== asset.file_size_bytes || storedHash.toLowerCase() !== asset.sha256.toLowerCase()) {
-          return json({ error: "download_file_integrity_mismatch" }, 409, origin);
+        const game = await env.DB.prepare(
+          "SELECT official_url FROM games WHERE slug = ? AND is_published = 1 LIMIT 1"
+        ).bind(slug).first();
+        if (!game || !game.official_url) {
+          return json({ error: "official_download_unavailable", message: "No official publisher link is available for this title." }, 404, origin);
         }
-        const safeName = asset.file_name.replace(/[\\r\\n"\\\\]/g, "_").slice(0, 180) || "download";
-        const headers = new Headers({
-          "content-type": (object.httpMetadata && object.httpMetadata.contentType) || "application/octet-stream",
-          "content-disposition": "attachment; filename*=UTF-8''" + encodeURIComponent(safeName),
-          "content-length": String(object.size),
-          "cache-control": "private, no-store",
-          "x-content-type-options": "nosniff",
-          "x-download-options": "noopen"
-        });
-        return new Response(object.body, { status: 200, headers });
+        const officialUrl = new URL(game.official_url);
+        if (officialUrl.protocol !== "https:") {
+          return json({ error: "invalid_official_url" }, 409, origin);
+        }
+        return Response.redirect(officialUrl.toString(), 302);
       } catch {
-        return json({ error: "download_lookup_failed" }, 500, origin);
+        return json({ error: "official_link_lookup_failed" }, 500, origin);
       }
     }
 
