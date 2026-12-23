@@ -76,7 +76,7 @@ export default {
       const [, slug, platform] = downloadMatch;
       try {
         const asset = await env.DB.prepare(
-          "SELECT a.download_url, a.file_name, a.sha256, a.file_size_bytes FROM download_assets a JOIN games g ON g.id = a.game_id WHERE g.slug = ? AND a.platform = ? AND a.is_approved = 1 AND a.is_active = 1 AND a.redistribution_allowed = 1 AND length(a.permission_reference) > 0 AND length(a.license_name) > 0 LIMIT 1"
+          "SELECT a.download_url, a.file_name, a.sha256, a.file_size_bytes FROM download_assets a JOIN games g ON g.id = a.game_id WHERE g.slug = ? AND a.platform = ? AND a.is_approved = 1 AND a.is_active = 1 AND a.redistribution_allowed = 1 AND length(a.permission_reference) > 0 AND length(a.license_name) > 0 AND length(a.file_name) > 0 AND length(a.sha256) = 64 AND a.sha256 NOT GLOB '*[^0-9a-fA-F]*' AND a.file_size_bytes > 0 LIMIT 1"
         ).bind(slug, platform).first();
         if (!asset) return json({ error: "no_approved_direct_download", message: "No approved redistributable file is available for this title and platform." }, 404, origin);
         const target = new URL(asset.download_url);
