@@ -70,7 +70,7 @@ export default {
       }
     }
 
-    const downloadMatch = url.pathname.match(/^\\/api\\/download\\/([a-z0-9-]+)\\/([A-Za-z0-9_-]+)$/);
+    const downloadMatch = url.pathname.match(/^\/api\/download\/([a-z0-9-]+)\/([A-Za-z0-9_-]+)$/);
     if (downloadMatch) {
       if (!env.DB) return json({ error: "database_not_configured" }, 503, origin);
       const [, slug, platform] = downloadMatch;
