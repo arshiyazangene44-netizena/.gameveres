@@ -39,3 +39,15 @@
 - هیچ کلید API، رمز یا توکنی را در این مخزن عمومی قرار ندهید.
 - Worker فعلی فقط endpointهای خواندنی دارد؛ احراز هویت و پنل مدیریت هنوز ساخته نشده‌اند.
 - برای پرداخت، پیامک، ایمیل، حساب کاربری و داده‌های شخصی باید طراحی امنیتی و الزامات قانونی جداگانه بررسی شوند.
+
+
+## انتشار خودکار Worker از GitHub
+
+فایل `.github/workflows/deploy-cloudflare.yml` انتشار Worker را با GitHub Actions آماده می‌کند. برای فعال شدن آن، یک‌بار این دو مقدار را به‌عنوان **Repository secrets** در مسیر GitHub → Settings → Secrets and variables → Actions اضافه کنید:
+
+- `CLOUDFLARE_API_TOKEN`: توکن API با حداقل دسترسی لازم برای انتشار Workers؛ آن را در کد یا چت قرار ندهید.
+- `CLOUDFLARE_ACCOUNT_ID`: شناسه حساب Cloudflare.
+
+بعد از ثبت Secretها، از تب Actions گردش‌کار **Deploy Cloudflare Worker** را با گزینه **Run workflow** اجرا کنید. پس از آن، تغییرات `worker.js` یا `wrangler.toml` روی شاخه `main` به‌صورت خودکار انتشار را اجرا می‌کند.
+
+**پیش‌نیاز مهم:** شناسه درج‌شده در `wrangler.toml` باید متعلق به یک D1 واقعاً ساخته‌شده در همان حساب Cloudflare باشد و binding آن با نام `DB` در دسترس Worker قرار بگیرد. این گردش‌کار فقط Worker را منتشر می‌کند؛ ساخت D1 و اجرای اولیه `schema.sql` و `seed.sql` هنوز باید یک‌بار در داشبورد یا با Wrangler انجام شود. موفقیت GitHub Actions به‌تنهایی به معنی آماده بودن دیتابیس نیست.
