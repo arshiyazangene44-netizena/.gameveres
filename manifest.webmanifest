@@ -1,0 +1,20 @@
+{
+  "name": "گیم‌ورس | GAMEVERSE",
+  "short_name": "گیم‌ورس",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090d18",
+  "theme_color": "#090d18",
+  "description": "کاتالوگ بازی‌ها و برنامه‌ها با لینک رسمی.",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
