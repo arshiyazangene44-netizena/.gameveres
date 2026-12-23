@@ -37,3 +37,25 @@ jobs:
           test -f sitemap.xml
           test -f robots.txt
           echo "Required files are present"
+      - name: Validate catalogue and download safeguards
+        run: |
+          node - <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const itemsRaw = html.match(/const items=\\[([\\s\\S]*?)\\n\\];\\nconst gameIcons=/);
+          const iconsRaw = html.match(/const gameIcons=(\\{[\\s\\S]*?\\});\\nconst aliases=/);
+          if (!itemsRaw || !iconsRaw) throw new Error('Catalogue data not found');
+          const items = JSON.parse('[' + itemsRaw[1] + ']');
+          const icons = JSON.parse(iconsRaw[1]);
+          const names = items.map(item => item[0]);
+          if (items.length < 100) throw new Error('Expected at least 100 catalogue entries, got ' + items.length);
+          if (new Set(names).size !== names.length) throw new Error('Duplicate catalogue titles found');
+          const missingIcons = names.filter(name => !icons[name]);
+          if (missingIcons.length) throw new Error('Missing icons: ' + missingIcons.join(', '));
+          const seed = fs.readFileSync('seed.sql', 'utf8');
+          if ((seed.match(/^\\s+\\('[^']+'/gm) || []).length < 100) throw new Error('Seed SQL has fewer than 100 entries');
+          const schema = fs.readFileSync('schema.sql', 'utf8');
+          const worker = fs.readFileSync('worker.js', 'utf8');
+          if (!schema.includes('CREATE TABLE IF NOT EXISTS download_assets') || !worker.includes('/api\\/download')) throw new Error('Direct download approval system is incomplete');
+          console.log('Validated ' + items.length + ' titles, icons, SQL seed, and download safeguards');
+          NODE
