@@ -56,6 +56,6 @@ jobs:
           if ((seed.match(/^\s+\('[^']+'/gm) || []).length < 100) throw new Error('Seed SQL has fewer than 100 entries');
           const schema = fs.readFileSync('schema.sql', 'utf8');
           const worker = fs.readFileSync('worker.js', 'utf8');
-          if (!schema.includes('CREATE TABLE IF NOT EXISTS download_assets') || !worker.includes('/api/download')) throw new Error('Direct download approval system is incomplete');
+          if (!schema.includes('CREATE TABLE IF NOT EXISTS download_assets') || !(worker.includes('/api\\/download') || worker.includes('/api/download'))) throw new Error('Direct download approval system is incomplete');
           console.log('Validated ' + items.length + ' titles, icons, SQL seed, and download safeguards');
           NODE
